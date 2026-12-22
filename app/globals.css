@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * RingFlow brand tokens.
+ * Navy #1B274A · Cream #E7D7BA · Orange #F38C2B, with white and light grey
+ * as supporting surfaces. Orange is an accent: put navy text on orange, and
+ * never use orange for body text on white (contrast is too low).
+ */
+@theme {
+  --color-navy: #1b274a;
+  --color-navy-950: #111a33;
+  --color-navy-900: #1b274a;
+  --color-navy-800: #26345f;
+  --color-navy-700: #34447a;
+  --color-navy-100: #e3e6ef;
+  --color-navy-50: #f2f4f8;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream: #e7d7ba;
+  --color-cream-100: #f3ebdc;
+  --color-cream-50: #faf6ef;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-orange: #f38c2b;
+  --color-orange-400: #f6a457;
+  --color-orange-600: #d9741a;
+
+  --color-mist: #f6f7f9;
+  --color-line: #e5e7eb;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ring: ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-flow: flow 1.2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-navy;
+  }
+
+  ::selection {
+    @apply bg-cream text-navy;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-orange;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
