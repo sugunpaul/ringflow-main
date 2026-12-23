@@ -7,12 +7,13 @@ import { CONTACT_METHOD_OPTIONS, LEAD_STATUSES, type ContactMethod, type LeadSta
 // Document types
 // ---------------------------------------------------------------------------
 
-export type LeadSource = "demo_request" | "contact";
+/** The website creates "demo_request" and "contact"; Super Admins add "manual" leads. */
+export type LeadSource = "demo_request" | "contact" | "manual";
 
 export interface LeadDoc {
   _id?: ObjectId;
   source: LeadSource;
-  /** New, Contacted, Demo Scheduled, Proposal Sent, Converted or Lost. */
+  /** New, Contacted, Qualified, Demo Scheduled, Proposal Sent, Converted or Lost. */
   status: LeadStatus;
   businessName: string | null;
   contactPerson: string;
@@ -95,7 +96,7 @@ const leadSchema: Document = {
   bsonType: "object",
   required: ["source", "status", "contactPerson", "email", "statusHistory", "createdAt", "updatedAt"],
   properties: {
-    source: { enum: ["demo_request", "contact"] },
+    source: { enum: ["demo_request", "contact", "manual"] },
     status: { enum: leadStatusValues },
     businessName: nullableStr(200),
     contactPerson: str(120, 1),

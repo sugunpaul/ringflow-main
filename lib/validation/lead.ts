@@ -1,9 +1,10 @@
 import { industries } from "@/lib/content";
 
-/** Lead statuses, matching the `lead_status` enum in the database. */
+/** Lead statuses, matching the `leads` validator (shared with ringflow-backEnd and the Super Admin's pipeline). */
 export const LEAD_STATUSES = [
   { value: "new", label: "New" },
   { value: "contacted", label: "Contacted" },
+  { value: "qualified", label: "Qualified" },
   { value: "demo_scheduled", label: "Demo Scheduled" },
   { value: "proposal_sent", label: "Proposal Sent" },
   { value: "converted", label: "Converted" },
